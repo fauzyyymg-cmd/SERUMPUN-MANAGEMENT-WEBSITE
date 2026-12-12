@@ -505,3 +505,32 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
 @keyframes smWalkDot{50%{opacity:.45;box-shadow:0 0 0 7px rgba(216,189,123,.06)}}
 @media(max-width:650px){.sm-walkthrough{padding:52px 6%}.sm-walk-step{min-height:190px;padding:20px 16px;grid-template-columns:38px 1fr 36px;gap:10px}.sm-walk-step>b{font-size:19px}.sm-walk-step h3{font-size:20px}.sm-walk-step p{font-size:10px}.sm-walk-icon{width:34px;height:34px;font-size:11px}.sm-walkthrough-foot{font-size:7px;line-height:1.8}}
 @media(prefers-reduced-motion:reduce){.sm-walkthrough-steps,.sm-walkthrough-track span,.sm-walk-live-dot{animation:none!important}.sm-walkthrough-steps{transform:translateX(0)}}
+
+
+/* END-TO-END COMPETITION JOURNEY DEMO — ROYAL GOLD */
+.sm-demo-journey{max-width:1050px;margin:28px auto 0;padding:25px;background:#101d35;color:#f7f0e2;border:1px solid rgba(198,164,91,.58)}
+.sm-demo-journey-head{text-align:center;max-width:680px;margin:0 auto 20px}
+.sm-demo-journey-head h3{font:500 clamp(25px,3.4vw,36px)/1.18 var(--serif);color:#fff;margin:12px 0}
+.sm-demo-journey-head h3 em{color:#dfc27c}
+.sm-demo-journey-head p{font-size:10px;line-height:1.8;color:#bac4d1;margin:0}
+.sm-demo-journey-steps{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;padding:15px 8px;border-top:1px solid rgba(216,189,123,.25);border-bottom:1px solid rgba(216,189,123,.25);color:#e2c982;font-size:8px;font-weight:700;letter-spacing:.7px}
+.sm-demo-journey-steps i{font-style:normal;color:#fff;opacity:.5}
+.sm-demo-workflow-status{margin:17px 0;padding:12px 14px;background:#1b2b43;border-left:2px solid #d8bd7b;color:#e6d9b8;font-size:10px;line-height:1.8}
+.sm-demo-person{grid-template-columns:minmax(0,1fr) auto auto!important;gap:10px!important}
+.sm-demo-person-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sm-demo-person-info b{font-size:11px;overflow-wrap:anywhere}
+.sm-demo-person-info span{font-size:8px;color:#778294}
+.sm-demo-accept{border:1px solid #b18d48;background:#172944;color:#f4e7c5;padding:8px 10px;font:700 8px var(--sans);cursor:pointer}
+.sm-demo-qr{width:38px;height:38px;display:grid;place-items:center;position:relative;overflow:hidden;background-color:#fff;color:#101d35;border:3px solid #fff;font-size:7px;font-weight:800;letter-spacing:.2px;background-image:repeating-conic-gradient(#101d35 0 25%,#fff 0 50%);background-size:9px 9px}
+.sm-demo-match-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.sm-demo-match{display:flex;flex-direction:column;gap:8px;padding:15px;background:#172944;border:1px solid rgba(198,164,91,.35);min-width:0}
+.sm-demo-match small{color:#dfc27c;font-size:8px;letter-spacing:1px}
+.sm-demo-match b{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.sm-demo-match>span{color:#d8bd7b;font:italic 14px var(--serif)}
+.sm-demo-winner{width:100%;min-height:38px;padding:8px;background:#f8f3e8;border:1px solid #c6a45b;color:#17263e;font:10px var(--sans)}
+.sm-demo-champion{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:64px;margin-top:14px;padding:14px;text-align:center;border:1px solid rgba(216,189,123,.5);background:linear-gradient(100deg,#1b2b43,#223650)}
+.sm-demo-champion small{font-size:8px;letter-spacing:1.5px;color:#dfc27c}
+.sm-demo-champion strong{font:500 23px var(--serif);color:#fff}
+.sm-demo-champion span{font-size:9px;line-height:1.7;color:#c3cbd5}
+@media(max-width:700px){.sm-demo-journey{padding:19px 15px}.sm-demo-journey-steps{gap:7px;font-size:7px}.sm-demo-match-list{grid-template-columns:1fr}}
+@media(max-width:480px){.sm-demo-person{grid-template-columns:minmax(0,1fr) auto!important}.sm-demo-person .sm-demo-qr{grid-column:2;grid-row:1}.sm-demo-person .sm-demo-person-info{grid-column:1;grid-row:1}.sm-demo-person>strong{grid-column:1;grid-row:2}.sm-demo-person .sm-demo-accept{grid-column:2;grid-row:1/3}}
