@@ -43,3 +43,40 @@
 @media(prefers-reduced-motion:reduce){
   .hero-pattern,.hero:before,.hero:after,.visual-orbit.orbit-one,.visual-orbit.orbit-two,.core-ring,.services:after,.cta-band:after{animation:none!important}
 }
+
+
+/* ROYAL GOLD — watermark motion enhancement */
+.hero-pattern{
+  opacity:.22;
+  background-size:120px 120px,120px 120px;
+  animation:smWatermarkFlow 12s linear infinite,smWatermarkBreath 5s ease-in-out infinite alternate;
+  will-change:background-position,opacity;
+}
+.hero-pattern::after{
+  content:"SERUMPUN";
+  position:absolute;
+  right:-4%;
+  bottom:12%;
+  color:rgba(226,201,130,.12);
+  font:700 clamp(48px,10vw,138px)/1 var(--sans);
+  letter-spacing:.16em;
+  white-space:nowrap;
+  transform:rotate(-13deg);
+  animation:smWordmarkFloat 9s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.visual-orbit.orbit-one{animation:orbitFloat 7s ease-in-out infinite}
+.visual-orbit.orbit-two{animation:orbitFloat 9s ease-in-out infinite reverse}
+.core-ring{animation:corePulse 3.8s ease-in-out infinite}
+@keyframes smWatermarkFlow{
+  from{background-position:0 0,0 0}
+  to{background-position:240px 120px,-120px 240px}
+}
+@keyframes smWatermarkBreath{
+  from{opacity:.15}
+  to{opacity:.29}
+}
+@keyframes smWordmarkFloat{
+  from{translate:0 0;opacity:.55}
+  to{translate:-22px -12px;opacity:1}
+}
