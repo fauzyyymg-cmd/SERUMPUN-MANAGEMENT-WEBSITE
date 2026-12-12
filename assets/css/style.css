@@ -335,3 +335,29 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
 @media(prefers-reduced-motion:reduce){
   .main-nav.open,.main-nav.open>a{animation:none!important}
 }
+
+
+/* ANNOUNCEMENT MARQUEE — brand line bergerak terus dari kanan ke kiri */
+.announcement{
+  display:block!important;position:relative;overflow:hidden!important;
+  white-space:nowrap;height:30px;padding:0;isolation:isolate;
+}
+.announcement-track{
+  display:flex;align-items:center;width:max-content;min-width:200%;height:100%;
+  animation:smAnnouncementMarquee 30s linear infinite;will-change:transform;
+}
+.announcement-group{
+  display:flex;flex:0 0 50%;align-items:center;justify-content:space-around;
+  gap:clamp(14px,3vw,34px);min-width:50vw;padding:0 28px;
+  color:#cbb477;font-size:9px;letter-spacing:2px;font-weight:700;
+}
+.announcement-group i{font-style:normal;color:#fff;opacity:.42}
+.announcement-group strong{color:#f0d58e;font-weight:800}
+@keyframes smAnnouncementMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.announcement:hover .announcement-track{animation-play-state:paused}
+@media(max-width:650px){
+  .announcement{height:28px}
+  .announcement-group{gap:13px;padding:0 16px;font-size:8px;letter-spacing:1.25px;min-width:100vw}
+  .announcement-track{animation-duration:24s}
+}
+@media(prefers-reduced-motion:reduce){.announcement-track{animation:none!important;transform:none!important}}
