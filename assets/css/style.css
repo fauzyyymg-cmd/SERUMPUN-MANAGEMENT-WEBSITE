@@ -108,3 +108,29 @@
  .footer-logo{width:178px}
 }
 @media(prefers-reduced-motion:reduce){.watermark-logo{animation:none!important}}
+
+/* BRAND REFINEMENT — emblem bulat + wordmark */
+.brand{gap:12px}
+.brand-emblem{
+ display:block;width:48px;height:48px;flex:0 0 48px;
+ object-fit:contain;object-position:center;
+ border:1px solid var(--gold);border-radius:50%;
+ padding:4px;background:var(--navy);
+}
+.brand-name{display:block;font-size:13px;line-height:1.1;letter-spacing:2px}
+.brand-name small{font-size:9px;letter-spacing:3px;margin-top:5px}
+.footer-emblem{width:46px;height:46px;flex-basis:46px}
+.watermark-logo{right:16%;width:clamp(220px,30vw,410px)}
+.hero-logo{
+ width:150px;height:150px;max-height:none;object-fit:contain;
+ border-radius:50%;padding:10px;background:var(--navy);
+ border:2px solid var(--gold);overflow:hidden;
+}
+.visual-core{overflow:hidden}
+@media(max-width:640px){
+ .brand-emblem{width:42px;height:42px;flex-basis:42px}
+ .brand-name{font-size:12px;letter-spacing:1.7px}
+ .brand-name small{font-size:8px;letter-spacing:2.5px}
+ .hero-logo{width:118px;height:118px;padding:8px}
+ .watermark-logo{display:none!important}
+}
