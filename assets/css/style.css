@@ -236,3 +236,23 @@
 .site-footer .footer-socials a>span:not(.social-mark){grid-column:2;color:#f3e7cc;font-size:11px;font-weight:700}
 .site-footer .footer-socials a>b{grid-column:2;color:#d8bd7b;font-size:9px;overflow-wrap:anywhere}
 @media(max-width:650px){.site-footer .footer-socials{width:100%;padding:13px;grid-template-columns:1fr;margin:18px auto 8px}.site-footer .footer-socials::before{margin-bottom:4px}.site-footer .footer-socials a{justify-content:initial;padding:11px 13px}.site-footer .footer-socials a>b{margin:0}}
+
+
+/* ROYAL GOLD — PAGE TRANSITION ANIMATION */
+@keyframes sm-page-enter{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes sm-page-leave{
+  from{opacity:1}
+  to{opacity:.82}
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:sm-page-leave .18s ease-out both}
+::view-transition-new(root){animation:sm-page-enter .42s cubic-bezier(.2,.75,.25,1) both}
+body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
+.site-footer{animation:sm-page-enter .55s ease-out both}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
