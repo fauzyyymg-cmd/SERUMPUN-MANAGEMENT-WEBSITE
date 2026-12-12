@@ -80,3 +80,24 @@
   from{translate:0 0;opacity:.55}
   to{translate:-22px -12px;opacity:1}
 }
+
+/* OFFICIAL LOGO INTEGRATION */
+.brand{display:flex;align-items:center}
+.brand-logo{display:block;width:clamp(154px,19vw,218px);height:auto;max-height:58px;object-fit:contain}
+.footer-logo{width:205px;max-height:64px}
+.hero-pattern{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.watermark-logo{position:absolute;width:clamp(230px,34vw,470px);height:auto;right:2%;top:50%;transform:translateY(-50%);opacity:.105;filter:drop-shadow(0 0 18px rgba(213,177,91,.2));animation:officialLogoFloat 10s ease-in-out infinite alternate;will-change:transform,opacity}
+.visual-core{display:flex;align-items:center;justify-content:center}
+.hero-logo{position:relative;z-index:1;width:clamp(120px,17vw,220px);height:auto;max-height:260px;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.22))}
+.core-caption{position:absolute;bottom:-32px;z-index:2}
+@keyframes officialLogoFloat{
+  0%{transform:translate3d(0,-48%,0) rotate(-2deg);opacity:.07}
+  100%{transform:translate3d(-16px,-53%,0) rotate(2deg);opacity:.16}
+}
+@media(max-width:640px){
+ .brand-logo{width:158px;max-height:48px}
+ .watermark-logo{width:250px;right:-15%;top:55%;opacity:.09}
+ .hero-logo{width:118px;max-height:180px}
+ .footer-logo{width:178px}
+}
+@media(prefers-reduced-motion:reduce){.watermark-logo{animation:none!important}}
