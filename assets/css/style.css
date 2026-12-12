@@ -296,3 +296,42 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
 @media(prefers-reduced-motion:reduce){
   .menu-toggle span{transition:none!important}
 }
+
+
+/* MOBILE MENU PANEL — slide, fade, and staggered link reveal */
+@media(max-width:650px){
+  .main-nav.open{
+    display:flex!important;
+    transform-origin:top center;
+    animation:smMenuPanelIn .34s cubic-bezier(.2,.75,.25,1) both;
+    box-shadow:0 18px 28px rgba(16,29,53,.12);
+  }
+  .main-nav.open>a{
+    animation:smMenuItemIn .38s cubic-bezier(.2,.75,.25,1) both;
+  }
+  .main-nav.open>a:nth-child(1){animation-delay:.025s}
+  .main-nav.open>a:nth-child(2){animation-delay:.045s}
+  .main-nav.open>a:nth-child(3){animation-delay:.065s}
+  .main-nav.open>a:nth-child(4){animation-delay:.085s}
+  .main-nav.open>a:nth-child(5){animation-delay:.105s}
+  .main-nav.open>a:nth-child(6){animation-delay:.125s}
+  .main-nav.open>a:nth-child(7){animation-delay:.145s}
+  .main-nav.open>a:nth-child(8){animation-delay:.165s}
+  .main-nav.open>a:nth-child(9){animation-delay:.185s}
+  .main-nav.open>a:nth-child(10){animation-delay:.205s}
+  .main-nav.open>a:nth-child(11){animation-delay:.225s}
+  .main-nav.open>a:nth-child(12){animation-delay:.245s}
+  .main-nav.open>a:nth-child(13){animation-delay:.265s}
+  .main-nav.open>a:nth-child(14){animation-delay:.285s}
+}
+@keyframes smMenuPanelIn{
+  from{opacity:0;transform:translateY(-14px) scaleY(.96)}
+  to{opacity:1;transform:translateY(0) scaleY(1)}
+}
+@keyframes smMenuItemIn{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .main-nav.open,.main-nav.open>a{animation:none!important}
+}
