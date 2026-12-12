@@ -413,3 +413,35 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
 @media(max-width:800px){.sm-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-preview{grid-template-columns:1fr;gap:28px}.sm-roadmap-list article{grid-template-columns:30px 1fr}.sm-roadmap-list small{grid-column:2;text-align:left}.sm-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.sm-journey,.sm-scope,.sm-gallery-note{padding:55px 6%}.sm-journey-grid{grid-template-columns:1fr 1fr;gap:9px}.sm-journey-grid article{padding:16px 12px;min-height:190px}.sm-scope-grid,.sm-gallery-types,.sm-partner-steps{grid-template-columns:1fr}.sm-preview,.sm-roadmap,.sm-partner-flow{padding:52px 6%}.sm-score-side{padding:17px 4px}.sm-score-mid{min-width:58px}.sm-screen-top,.sm-screen-foot{font-size:7px}.sm-cta{padding:32px 6%}}
 @media(prefers-reduced-motion:reduce){.sm-scope-grid a{transition:none}}
+
+
+/* APPLICATION SHOWCASE — Royal Gold */
+.sm-app-showcase{padding:78px 7%;background:#f5f1e8;color:#17263e}
+.sm-app-showcase-head{max-width:760px;margin:0 auto 38px;text-align:center}
+.sm-app-showcase-head h2{font:500 clamp(32px,4.3vw,49px)/1.15 var(--serif);margin:14px 0;color:#101d35}
+.sm-app-showcase-head h2 em{color:#b18d48}
+.sm-app-showcase-head p{max-width:590px;margin:0 auto;color:#758092;font-size:12px;line-height:1.9}
+.sm-app-feature-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sm-app-feature{display:grid;grid-template-columns:.92fr 1.08fr;min-height:220px;background:#fffdf8;border:1px solid #e5dcc9;box-shadow:0 10px 28px rgba(16,29,53,.045);overflow:hidden}
+.sm-app-feature-visual{min-height:220px;padding:19px 16px;background:linear-gradient(145deg,#1b304e,#0e1b30);color:#f4ead1;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.sm-app-feature-visual:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d8bd7b25;border-radius:50%;right:-105px;top:-90px}
+.sm-ui-top{display:flex;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid #ffffff25;font-size:7px;letter-spacing:1px;color:#e5cc8d}
+.sm-ui-top span{color:#aeb9c7}.sm-ui-line{height:7px;width:66%;margin-top:14px;background:#ffffff20;border-radius:2px}.sm-ui-line.wide{width:88%;margin-top:19px}
+.sm-ui-fields{display:flex;gap:8px;margin-top:12px}.sm-ui-fields i{height:25px;flex:1;border:1px solid #d8bd7b66;background:#ffffff08}
+.sm-ui-tag{align-self:flex-start;margin-top:16px;padding:6px 8px;border:1px solid #c6a45b88;color:#e4ca88;font-size:6px;letter-spacing:1px}
+.sm-bracket{height:102px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center;position:relative;padding:8px 15px}
+.sm-bracket i{height:22px;border:1px solid #d8bd7b99;background:#ffffff08;position:relative}
+.sm-bracket i:nth-child(2),.sm-bracket i:nth-child(4){margin-top:8px}
+.sm-bracket b{position:absolute;width:30px;height:42px;border:1px solid #d8bd7b;right:calc(50% - 15px);top:30px}
+.sm-bracket-foot{font-size:7px;letter-spacing:1px;text-align:center;color:#c2cad5}
+.sm-mini-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;padding:18px 0}
+.sm-mini-score>div{padding:12px 5px;background:#ffffff0b}.sm-mini-score>div:first-child{border-top:2px solid #c75b5b}.sm-mini-score>div:last-child{border-top:2px solid #5794c4}
+.sm-mini-score small{display:block;font-size:7px;letter-spacing:1px;color:#bdc7d4}.sm-mini-score b{display:block;font:42px var(--serif);color:#fff}.sm-mini-score>strong{font:12px var(--serif);color:#e4ca88}
+.sm-result-row{display:grid;grid-template-columns:25px 1fr auto;gap:8px;align-items:center;margin-top:13px;font-size:7px;letter-spacing:1px;color:#e4ca88}
+.sm-result-row i{height:6px;background:#ffffff20;position:relative}.sm-result-row i:after{content:"";display:block;width:65%;height:100%;background:#c6a45b}
+.sm-result-row:nth-of-type(3) i:after{width:48%}.sm-result-row:nth-of-type(4) i:after{width:34%}
+.sm-app-feature-copy{align-self:center;padding:22px}.sm-app-feature-copy>span{font-size:7px;letter-spacing:1.5px;color:#a78343;font-weight:700}
+.sm-app-feature-copy h3{font:500 21px var(--serif);color:#17263e;margin:12px 0 9px}.sm-app-feature-copy p{font-size:10px;line-height:1.85;color:#758092;margin:0}
+.sm-app-disclaimer{max-width:900px;margin:24px auto 0;text-align:center;color:#8a8f98;font-size:9px;line-height:1.7}
+@media(max-width:760px){.sm-app-feature-grid{grid-template-columns:1fr}.sm-app-feature{min-height:200px}.sm-app-feature-visual{min-height:200px}}
+@media(max-width:480px){.sm-app-showcase{padding:55px 6%}.sm-app-feature{grid-template-columns:1fr}.sm-app-feature-visual{min-height:175px}.sm-app-feature-copy{padding:19px}.sm-app-feature-copy h3{font-size:20px}}
