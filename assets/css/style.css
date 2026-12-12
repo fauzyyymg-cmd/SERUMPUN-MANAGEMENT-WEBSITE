@@ -134,3 +134,32 @@
  .hero-logo{width:118px;height:118px;padding:8px}
  .watermark-logo{display:none!important}
 }
+
+/* FINAL SIZE CORRECTION — logo sebagai aksen, bukan fokus utama */
+.brand-emblem{
+ width:36px!important;height:36px!important;flex:0 0 36px!important;
+ padding:3px!important;
+}
+.brand{gap:9px!important}
+.brand-name{font-size:11px!important;letter-spacing:1.5px!important}
+.brand-name small{font-size:7px!important;letter-spacing:2px!important;margin-top:3px!important}
+.watermark-logo{display:none!important}
+.hero-visual{transform:scale(.72)!important;transform-origin:center center}
+.visual-core{
+ width:132px!important;height:132px!important;
+}
+.hero-logo{
+ width:86px!important;height:86px!important;
+ max-height:none!important;padding:6px!important;
+}
+.core-caption{font-size:6px!important;bottom:-25px!important}
+.footer-emblem{width:36px!important;height:36px!important;flex-basis:36px!important}
+@media(max-width:640px){
+ .brand-emblem{width:34px!important;height:34px!important;flex-basis:34px!important}
+ .brand-name{font-size:10px!important}
+ .brand-name small{font-size:7px!important}
+ .hero-visual{height:205px!important;margin-top:0!important;transform:scale(.68)!important;transform-origin:top center!important}
+ .visual-core{width:118px!important;height:118px!important}
+ .hero-logo{width:76px!important;height:76px!important}
+ .hero{padding-top:54px!important;padding-bottom:72px!important}
+}
