@@ -263,27 +263,34 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
 @media(max-width:1150px){.main-nav{max-height:calc(100vh - 100px);overflow-y:auto}.main-nav>a{padding:10px 4px}}
 
 
-/* HAMBURGER ANIMATION — garis berubah menjadi silang */
+/* HAMBURGER ANIMATION — tiga garis berubah menjadi tanda X */
 @media(max-width:650px){
   .menu-toggle{
-    position:relative;
-    align-items:center;
-    justify-content:center;
-    gap:0;
+    position:relative!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:0!important;
     cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
   .menu-toggle span{
-    position:absolute;
-    left:10px;
-    width:18px;
-    transform-origin:center;
-    transition:transform .28s cubic-bezier(.2,.8,.2,1), opacity .18s ease, background-color .2s ease;
+    position:absolute!important;
+    display:block!important;
+    left:10px!important;
+    top:19px!important;
+    width:18px!important;
+    height:2px!important;
+    margin:0!important;
+    transform-origin:center!important;
+    opacity:1;
+    transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease!important;
   }
-  .menu-toggle span:first-child{transform:translateY(-3.5px) rotate(0)}
-  .menu-toggle span:last-child{transform:translateY(3.5px) rotate(0)}
-  .menu-toggle.is-active span:first-child{transform:translateY(0) rotate(45deg)}
-  .menu-toggle.is-active span:last-child{transform:translateY(0) rotate(-45deg)}
+  .menu-toggle span:first-child{transform:translateY(-6px) rotate(0deg)!important}
+  .menu-toggle span:nth-child(2){transform:translateY(0) scaleX(1)!important}
+  .menu-toggle span:last-child{transform:translateY(6px) rotate(0deg)!important}
+  .menu-toggle.is-active span:first-child{transform:translateY(0) rotate(45deg)!important}
+  .menu-toggle.is-active span:nth-child(2){opacity:0!important;transform:translateY(0) scaleX(.2)!important}
+  .menu-toggle.is-active span:last-child{transform:translateY(0) rotate(-45deg)!important}
   .menu-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){
