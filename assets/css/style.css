@@ -715,3 +715,59 @@ main article:hover,.tanding-role:hover,.profile-card:hover,.profile-dark-card:ho
  html.sm-motion-ready [data-sm-reveal]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
  main article,.tanding-role,.profile-card,.profile-dark-card,.sm-operations-grid article,.sm-scope-grid>a,.service-card,.solution-card,.feature-card,.tech-card,.gallery-grid>a,.btn,.btn-gold,.text-link,.nav-contact,.whatsapp-float{transition:none!important}
 }
+
+
+/* ROYAL GOLD WATERMARK — RESTORE + VISIBLE MOTION */
+.hero-pattern{
+  background-image:
+    linear-gradient(120deg,transparent 49.55%,rgba(226,201,130,.30) 50%,transparent 50.45%),
+    linear-gradient(30deg,transparent 49.55%,rgba(226,201,130,.22) 50%,transparent 50.45%)!important;
+  background-size:140px 140px,140px 140px!important;
+  opacity:.16!important;
+  animation:smWatermarkFlow 18s linear infinite,smWatermarkBreath 7s ease-in-out infinite alternate!important;
+  will-change:background-position,opacity;
+}
+.hero-pattern::after{
+  content:"SERUMPUN MANAGEMENT";
+  position:absolute;
+  right:-5%;
+  bottom:13%;
+  color:rgba(226,201,130,.13);
+  font:700 clamp(34px,8vw,112px)/1 var(--sans);
+  letter-spacing:.14em;
+  white-space:nowrap;
+  pointer-events:none;
+  animation:smWordmarkFloat 13s ease-in-out infinite alternate;
+}
+.hero:before,.hero:after{
+  border-color:rgba(226,201,130,.17);
+  transform-origin:center;
+}
+.hero:before{animation:watermarkOrbit 58s linear infinite!important}
+.hero:after{animation:watermarkOrbit 76s linear infinite reverse!important}
+.visual-orbit.orbit-one{animation:orbitFloat 11s ease-in-out infinite!important}
+.visual-orbit.orbit-two{animation:orbitFloat 15s ease-in-out infinite reverse!important}
+.core-ring{animation:corePulse 5s ease-in-out infinite!important}
+.services:after{animation:watermarkRise 22s ease-in-out infinite alternate!important}
+.cta-band:after{animation:ctaDrift 24s ease-in-out infinite alternate!important}
+@keyframes smWatermarkFlow{
+  from{background-position:0 0,0 0}
+  to{background-position:280px 140px,-140px 280px}
+}
+@keyframes smWatermarkBreath{
+  from{opacity:.10}
+  to{opacity:.20}
+}
+@keyframes smWordmarkFloat{
+  from{transform:translate3d(0,0,0) rotate(-13deg);opacity:.45}
+  to{transform:translate3d(-26px,-13px,0) rotate(-10deg);opacity:1}
+}
+@media(max-width:650px){
+  .hero-pattern{opacity:.12!important;background-size:105px 105px,105px 105px!important}
+  .hero-pattern::after{font-size:clamp(28px,9vw,52px);right:-18%;bottom:8%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-pattern,.hero-pattern::after,.hero:before,.hero:after,
+  .visual-orbit.orbit-one,.visual-orbit.orbit-two,.core-ring,
+  .services:after,.cta-band:after{animation:none!important}
+}
