@@ -652,3 +652,35 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
   .nav-group>summary:after,.nav-dropdown a{transition:none!important}
   .nav-group[open]>.nav-dropdown{animation:none!important}
 }
+
+
+/* Floating WhatsApp contact — shared across all website pages */
+.whatsapp-float{
+  position:fixed;right:22px;bottom:22px;z-index:10000;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:58px;height:58px;border-radius:50%;
+  color:#fff;background:#20b968;
+  box-shadow:0 8px 24px rgba(13,55,39,.28),0 2px 7px rgba(0,0,0,.16);
+  text-decoration:none;border:2px solid rgba(255,255,255,.92);
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.whatsapp-float svg{width:29px;height:29px;display:block;fill:currentColor}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.04);background:#159e55;box-shadow:0 12px 28px rgba(13,55,39,.34)}
+.whatsapp-float:focus-visible{outline:3px solid #c6a45b;outline-offset:4px}
+.whatsapp-float-label{
+  position:absolute;right:70px;white-space:nowrap;
+  padding:9px 13px;border-radius:8px;background:#10243b;color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.2px;
+  box-shadow:0 5px 16px rgba(0,0,0,.16);
+  opacity:0;transform:translateX(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label{opacity:1;transform:translateX(0)}
+@media(max-width:650px){
+  .whatsapp-float{right:16px;bottom:16px;width:54px;height:54px}
+  .whatsapp-float-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .whatsapp-float,.whatsapp-float-label{transition:none!important}
+}
