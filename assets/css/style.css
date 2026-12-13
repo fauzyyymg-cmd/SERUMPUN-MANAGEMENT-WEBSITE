@@ -600,3 +600,55 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
 .nav-group.active-group>summary{color:#a17e39}
 .nav-dropdown a.active{color:#8d6d35;background:#f0e8d8;font-weight:700}
 .nav-group>summary:focus-visible,.nav-dropdown a:focus-visible{outline:2px solid #c6a45b;outline-offset:3px}
+
+
+/* ROYAL GOLD — animated navigation dropdown and caret */
+.nav-group>summary{
+  gap:8px;
+}
+.nav-group>summary:after{
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  margin: -4px 0 0 1px;
+  border-right:1.5px solid #a17e39;
+  border-bottom:1.5px solid #a17e39;
+  transform:rotate(45deg);
+  transform-origin:60% 65%;
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .2s ease;
+}
+.nav-group[open]>summary:after{
+  transform:rotate(225deg);
+  border-color:#c6a45b;
+}
+.nav-dropdown{
+  transform-origin:top center;
+}
+.nav-group[open]>.nav-dropdown{
+  animation:smNavReveal .26s cubic-bezier(.2,.75,.25,1) both;
+}
+.nav-dropdown a{
+  transition:background-color .2s ease,color .2s ease,transform .2s ease;
+}
+.nav-dropdown a:hover{
+  transform:translateX(3px);
+}
+@keyframes smNavReveal{
+  from{opacity:0;transform:translateY(-8px) scaleY(.96)}
+  to{opacity:1;transform:translateY(0) scaleY(1)}
+}
+@media(max-width:650px){
+  .nav-group>summary:after{margin-left:auto}
+  .nav-group[open]>.nav-dropdown{
+    animation:smNavRevealMobile .24s ease-out both;
+  }
+  @keyframes smNavRevealMobile{
+    from{opacity:0;transform:translateY(-6px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-group>summary:after,.nav-dropdown a{transition:none!important}
+  .nav-group[open]>.nav-dropdown{animation:none!important}
+}
