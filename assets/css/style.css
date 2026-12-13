@@ -684,3 +684,34 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
 @media(prefers-reduced-motion:reduce){
   .whatsapp-float,.whatsapp-float-label{transition:none!important}
 }
+
+
+/* ROYAL GOLD MOTION SYSTEM — shared, restrained motion across all pages */
+html{scroll-behavior:smooth}
+.hero{isolation:isolate}
+.hero-pattern{animation:smPatternDrift 24s ease-in-out infinite alternate}
+.hero-content .eyebrow{animation:smFadeUp .7s .08s both}
+.hero-content h1{animation:smFadeUp .85s .16s both}
+.hero-content .hero-copy{animation:smFadeUp .8s .28s both}
+.hero-content .hero-actions{animation:smFadeUp .8s .4s both}
+.hero-content .hero-proof{animation:smFadeUp .8s .52s both}
+.hero-visual{animation:smHeroFloat 7s ease-in-out infinite}
+@keyframes smFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes smHeroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes smPatternDrift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,1%,0) scale(1.035)}}
+@keyframes smGoldSweep{0%{background-position:180% 0}100%{background-position:-180% 0}}
+html.sm-motion-ready [data-sm-reveal]{opacity:0;transform:translateY(22px);filter:blur(2px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.25,1),filter .7s ease;transition-delay:var(--sm-reveal-delay,0ms)}
+html.sm-motion-ready [data-sm-reveal].sm-is-visible{opacity:1;transform:translateY(0);filter:blur(0)}
+main article,.tanding-role,.profile-card,.profile-dark-card,.sm-operations-grid article,.sm-scope-grid>a,.service-card,.solution-card,.feature-card,.tech-card,.gallery-grid>a{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+main article:hover,.tanding-role:hover,.profile-card:hover,.profile-dark-card:hover,.sm-operations-grid article:hover,.sm-scope-grid>a:hover,.service-card:hover,.solution-card:hover,.feature-card:hover,.tech-card:hover,.gallery-grid>a:hover{transform:translateY(-4px);border-color:rgba(198,164,91,.72);box-shadow:0 14px 30px rgba(16,29,53,.11)}
+.btn,.btn-gold,.text-link,.nav-contact,.whatsapp-float{transition:transform .24s ease,box-shadow .24s ease,background-color .24s ease,color .24s ease}
+.btn:hover,.btn-gold:hover,.nav-contact:hover{transform:translateY(-2px)}
+.btn-gold{background-image:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 70%);background-size:230% 100%;background-position:180% 0}
+.btn-gold:hover{background-position:-180% 0;animation:smGoldSweep .8s ease}
+@media(max-width:650px){.hero-visual{animation:smHeroFloat 8s ease-in-out infinite}main article:hover,.tanding-role:hover,.profile-card:hover,.profile-dark-card:hover,.sm-operations-grid article:hover,.sm-scope-grid>a:hover,.service-card:hover,.solution-card:hover,.feature-card:hover,.tech-card:hover,.gallery-grid>a:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero-pattern,.hero-content .eyebrow,.hero-content h1,.hero-content .hero-copy,.hero-content .hero-actions,.hero-content .hero-proof,.hero-visual{animation:none!important}
+ html.sm-motion-ready [data-sm-reveal]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+ main article,.tanding-role,.profile-card,.profile-dark-card,.sm-operations-grid article,.sm-scope-grid>a,.service-card,.solution-card,.feature-card,.tech-card,.gallery-grid>a,.btn,.btn-gold,.text-link,.nav-contact,.whatsapp-float{transition:none!important}
+}
