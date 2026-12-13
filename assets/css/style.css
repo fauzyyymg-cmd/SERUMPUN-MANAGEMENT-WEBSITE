@@ -771,3 +771,27 @@ main article:hover,.tanding-role:hover,.profile-card:hover,.profile-dark-card:ho
   .visual-orbit.orbit-one,.visual-orbit.orbit-two,.core-ring,
   .services:after,.cta-band:after{animation:none!important}
 }
+
+/* BANGKA BELITUNG ARCHIPELAGO — ROYAL GOLD HERO VISUAL */
+.bangka-visual{min-height:470px;overflow:visible;isolation:isolate}
+.archipelago-map{position:relative;z-index:1;width:min(100%,620px);height:auto;overflow:visible;filter:drop-shadow(0 22px 35px rgba(0,0,0,.25))}
+.island-halo{position:absolute;border:1px solid rgba(222,190,116,.24);border-radius:50%;pointer-events:none}
+.halo-a{width:86%;height:62%;transform:rotate(-15deg);animation:bbHalo 18s ease-in-out infinite alternate}
+.halo-b{width:68%;height:80%;transform:rotate(24deg);animation:bbHalo 24s ease-in-out infinite alternate-reverse}
+.map-rings{transform-origin:310px 238px;animation:bbRotate 65s linear infinite}
+.map-islands{filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.island-bangka{transform-origin:210px 190px;animation:bbIslandFloat 8s ease-in-out infinite}
+.island-belitung{transform-origin:440px 285px;animation:bbIslandFloat 9.5s ease-in-out infinite reverse}
+.map-stars{animation:bbStars 4s ease-in-out infinite alternate}
+.map-caption{position:absolute;z-index:2;top:4%;right:1%;display:grid;gap:5px;text-align:right;color:#f5e6c1;text-shadow:0 2px 12px #071225}
+.map-caption-kicker{font-size:8px;letter-spacing:2.2px;color:#d6b66f}
+.map-caption strong{font:italic 600 clamp(23px,3vw,37px)/1.1 var(--serif);color:#f0d28d}
+.map-caption small{font-size:7px;letter-spacing:1.7px;color:#d4dbe4}
+.map-coordinate{position:absolute;z-index:2;bottom:7%;left:8%;font-size:8px;letter-spacing:2px;color:#c9b27e}
+@keyframes bbRotate{to{transform:rotate(360deg)}}
+@keyframes bbHalo{from{opacity:.22;scale:.96}to{opacity:.62;scale:1.04}}
+@keyframes bbIslandFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes bbStars{from{opacity:.35}to{opacity:1}}
+@media(max-width:900px){.bangka-visual{min-height:360px}.map-caption{top:0}.map-coordinate{bottom:2%}}
+@media(max-width:650px){.bangka-visual{min-height:300px;margin:5px 0 20px}.archipelago-map{width:100%}.map-caption{right:0}.map-caption strong{font-size:24px}.map-caption-kicker{font-size:7px}.map-coordinate{font-size:7px;left:3%}}
+@media(prefers-reduced-motion:reduce){.map-rings,.island-halo,.island-bangka,.island-belitung,.map-stars{animation:none!important}}
