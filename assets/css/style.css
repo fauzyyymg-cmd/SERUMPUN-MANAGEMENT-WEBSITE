@@ -595,3 +595,8 @@ body>main{animation:sm-page-enter .48s cubic-bezier(.2,.75,.25,1) both}
  .footer-socials{justify-content:flex-start;margin-top:18px}
 }
 @media(max-width:420px){.sm-operations-grid{grid-template-columns:1fr}.sm-score-side strong{font-size:42px}.sm-score-mid{min-width:48px}.sm-score-mid b{font-size:19px}}
+
+/* Shared navigation: highlight the group containing the current page. */
+.nav-group.active-group>summary{color:#a17e39}
+.nav-dropdown a.active{color:#8d6d35;background:#f0e8d8;font-weight:700}
+.nav-group>summary:focus-visible,.nav-dropdown a:focus-visible{outline:2px solid #c6a45b;outline-offset:3px}
