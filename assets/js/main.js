@@ -1,3 +1,18 @@
+/* Shared Peta Wilayah navigation item */
+(() => {
+  const nav = document.querySelector(".main-nav");
+  if (!nav || nav.querySelector('a[href="peta-wilayah.html"]')) return;
+  const link = document.createElement("a");
+  link.href = "peta-wilayah.html";
+  link.textContent = "Peta Wilayah";
+  if (location.pathname.toLowerCase().endsWith("/peta-wilayah.html") || location.pathname.toLowerCase() === "peta-wilayah.html") {
+    link.classList.add("active");
+  }
+  const partner = nav.querySelector('a[href="kemitraan.html"]');
+  if (partner) nav.insertBefore(link, partner);
+  else nav.appendChild(link);
+})();
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 
