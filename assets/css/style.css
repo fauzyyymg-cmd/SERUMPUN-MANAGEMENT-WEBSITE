@@ -829,3 +829,18 @@ main article:hover,.tanding-role:hover,.profile-card:hover,.profile-dark-card:ho
 @media(max-width:900px){.bangka-visual{min-height:400px}.bb-map-stage{min-height:290px}.bb-map-art{max-height:285px}}
 @media(max-width:650px){.bangka-visual{min-height:340px;margin:5px 0 20px;gap:7px}.bb-map-stage{width:100%;min-height:235px}.bb-map-art{width:96%;max-height:230px}.bb-map-label{font-size:7px;letter-spacing:1px}.label-bangka{top:13%;left:1%}.label-belitung{right:0;bottom:14%}.bb-map-coordinate{left:2%;font-size:7px}.map-source{font-size:8px}.hero-pattern::before{right:-12%;top:20%;width:90%;height:62%;opacity:.08}}
 @media(prefers-reduced-motion:reduce){.bb-map-glow,.bb-map-art,.hero-pattern::before{animation:none!important}}
+
+
+/* BANGKA-BELITUNG COASTLINE — moving royal-gold highlight */
+.bb-map-art .coastline-flow{
+  animation:bbCoastlineFlow 17s linear infinite;
+  will-change:stroke-dashoffset,opacity;
+}
+@keyframes bbCoastlineFlow{
+  0%{stroke-dashoffset:0;opacity:.55}
+  50%{opacity:1}
+  100%{stroke-dashoffset:-840;opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+  .bb-map-art .coastline-flow{animation:none!important;stroke-dashoffset:0;opacity:.72}
+}
