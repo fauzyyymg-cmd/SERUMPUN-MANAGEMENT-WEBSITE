@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<meta name="description" content="Peta wilayah Bangka Belitung dengan penanda Kecamatan Koba, Kabupaten Bangka Tengah.">
+<title>Peta Wilayah — SERUMPUN MANAGEMENT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=peta-wilayah-20261215">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+.region-page{background:#f8f4eb;color:#172238;min-height:70vh}
+.region-hero{padding:clamp(52px,8vw,88px) 7.2% 38px;background:linear-gradient(135deg,#101d35,#192b45);color:#fff}
+.region-inner{width:min(1180px,100%);margin:auto}
+.region-kicker{font-size:9px;letter-spacing:2.5px;color:#d9bd7b;font-weight:700}
+.region-hero h1{font:500 clamp(38px,5.4vw,64px)/1.1 var(--serif);margin:18px 0 14px}
+.region-hero h1 em{color:#e2c982}
+.region-hero p{max-width:720px;color:#c3cbd5;font-size:13px;line-height:1.9;margin:0}
+.region-main{padding:42px 7.2% 82px}
+.region-panel{width:min(1180px,100%);margin:auto}
+.region-map-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:18px}
+.region-map-head h2{font:500 clamp(25px,3vw,36px)/1.15 var(--serif);color:#14213a;margin:0 0 7px}
+.region-map-head p{font-size:11px;color:#6d7786;margin:0;line-height:1.7}
+.region-status{font-size:9px;letter-spacing:1px;color:#8b6b32;border:1px solid #cbb477;padding:10px 13px;white-space:nowrap}
+.region-map-shell{padding:10px;background:#fffdf8;border:1px solid rgba(198,164,91,.55);box-shadow:0 20px 50px rgba(16,29,53,.1)}
+#district-map{height:clamp(390px,58vw,650px);width:100%;background:#e9e2d3}
+.region-legend{display:flex;flex-wrap:wrap;gap:18px;padding:16px 8px 6px;font-size:10px;color:#596477}
+.region-legend span{display:flex;align-items:center;gap:8px}
+.legend-swatch{width:13px;height:13px;border-radius:3px;background:#c9a65e;border:1px solid #96753b}
+.legend-swatch.koba{background:#c83b3b;border-color:#8d2020}
+.region-note{margin-top:18px;padding:15px 18px;border-left:2px solid #c6a45b;background:#eee7d8;color:#687386;font-size:10px;line-height:1.8}
+.region-note strong{color:#26364e}
+.region-error{display:none;margin:14px 0 0;padding:12px 15px;background:#fff0ed;border:1px solid #e5aaa1;color:#87352e;font-size:11px;line-height:1.7}
+.leaflet-popup-content-wrapper{border-radius:4px}
+.leaflet-popup-content{font-family:"DM Sans",Arial,sans-serif;font-size:12px;line-height:1.7}
+@media(max-width:650px){.region-hero{padding-left:7%;padding-right:7%}.region-main{padding:30px 5% 60px}.region-map-head{display:block}.region-status{display:inline-block;margin-top:14px}#district-map{height:470px}.region-map-shell{padding:6px}}
+</style>
+</head>
+<body id="top">
+<div class="announcement" aria-label="EVENT MANAGEMENT, SPORT TECHNOLOGY, DIGITAL INNOVATION, SERUMPUN MANAGEMENT"><div class="announcement-track"><span class="announcement-group"><b>EVENT MANAGEMENT</b><i>•</i><b>SPORT TECHNOLOGY</b><i>•</i><b>DIGITAL INNOVATION</b><i>•</i><strong>SERUMPUN MANAGEMENT</strong><i>•</i></span><span class="announcement-group" aria-hidden="true"><b>EVENT MANAGEMENT</b><i>•</i><b>SPORT TECHNOLOGY</b><i>•</i><b>DIGITAL INNOVATION</b><i>•</i><strong>SERUMPUN MANAGEMENT</strong><i>•</i></span></div></div>
+<header class="site-header">
+<a class="brand" href="index.html" aria-label="SERUMPUN MANAGEMENT beranda"><img class="brand-emblem" src="logo-vertikal.png" alt=""><span class="brand-name">SERUMPUN <small>MANAGEMENT</small></span></a>
+<button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Navigasi utama">
+<a href="index.html">Beranda</a>
+<details class="nav-group"><summary>Layanan</summary><div class="nav-dropdown"><a href="solusi.html">Solusi</a><a href="layanan.html">Layanan</a></div></details>
+<details class="nav-group"><summary>Teknologi &amp; Demo</summary><div class="nav-dropdown"><a href="teknologi.html">Fitur &amp; Teknologi</a><a href="demo.html">Demo Interaktif</a><a href="aplikasi.html">Aplikasi</a><a href="panduan.html">Panduan Pengguna</a></div></details>
+<details class="nav-group"><summary>Informasi</summary><div class="nav-dropdown"><a href="tentang.html">Profil Perusahaan</a><a href="update.html">Update &amp; Pengembangan</a><a href="galeri.html">Galeri</a><a href="berita.html">Berita &amp; Informasi</a><a href="bantuan.html">FAQ &amp; Bantuan</a></div></details>
+<a href="peta-wilayah.html" class="active">Peta Wilayah</a><a href="kemitraan.html">Kemitraan</a><a href="kontak.html" class="nav-contact">Hubungi Kami <span>↗</span></a>
+</nav></header>
+<main class="region-page">
+<section class="region-hero"><div class="region-inner"><div class="region-kicker">IDENTITAS WILAYAH • KEPULAUAN BANGKA BELITUNG</div><h1>Mengenal wilayah.<br><em>Menandai titik asal.</em></h1><p>Halaman peta wilayah SERUMPUN MANAGEMENT menampilkan wilayah administrasi Kabupaten Bangka Tengah. Kecamatan Koba ditandai dengan warna merah sebagai penanda lokasi utama.</p></div></section>
+<section class="region-main"><div class="region-panel">
+<div class="region-map-head"><div><h2>Kabupaten Bangka Tengah</h2><p>Peta batas administrasi kecamatan • Provinsi Kepulauan Bangka Belitung</p></div><div class="region-status">AREA KOBA / MERAH</div></div>
+<div class="region-map-shell"><div id="district-map" role="img" aria-label="Peta administrasi kecamatan Kabupaten Bangka Tengah dengan Kecamatan Koba berwarna merah"></div><div class="region-legend"><span><i class="legend-swatch koba"></i> Kecamatan Koba</span><span><i class="legend-swatch"></i> Kecamatan lainnya</span></div></div>
+<div class="region-error" id="map-error" role="status">Batas wilayah belum dapat dimuat. Periksa koneksi internet, lalu muat ulang halaman.</div>
+<div class="region-note"><strong>Sumber data batas administrasi:</strong> Badan Informasi Geospasial (BIG), Basis Data Batas Wilayah Administrasi Kecamatan Edisi Juni 2026. Peta ditampilkan sebagai informasi wilayah dan dapat mengikuti pembaruan data sumber.</div>
+</div></section>
+</main>
+<footer class="site-footer"><a class="brand footer-brand" href="index.html"><img class="brand-emblem footer-emblem" src="logo-vertikal.png" alt=""><span class="brand-name">SERUMPUN <small>MANAGEMENT</small></span></a><p>Beyond Events, Powered by Technology.</p><div class="footer-socials" aria-label="Kontak dan media sosial SERUMPUN MANAGEMENT"><a href="https://www.instagram.com/serumpun_management/" target="_blank" rel="noopener noreferrer" aria-label="Instagram SERUMPUN MANAGEMENT"><span class="social-mark">◎</span><span>Instagram</span><b>@serumpun_management</b></a><a href="https://www.youtube.com/@SERUMPUNMANAGEMENT" target="_blank" rel="noopener noreferrer" aria-label="YouTube SERUMPUN MANAGEMENT"><span class="social-mark">▶</span><span>YouTube</span><b>@SERUMPUNMANAGEMENT</b></a></div><div class="footer-bottom"><span>© <span id="year"></span> SERUMPUN MANAGEMENT. All rights reserved.</span><a href="index.html">KEMBALI KE BERANDA ↑</a></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/js/main.js?v=peta-wilayah-20261215"></script>
+<script>
+(() => {
+  const map = L.map("district-map", {scrollWheelZoom:false}).setView([-2.45,106.25], 9);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:18,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  const endpoint = "https://services-ap1.arcgis.com/wYEzTTDGwSuQQW1R/ArcGIS/rest/services/Export_Topographic_Map_3D_Scene_DIY_WFL1/FeatureServer/3/query";
+  const params = new URLSearchParams({
+    where:"WADMKK = 'Bangka Tengah' AND WADMPR = 'Kepulauan Bangka Belitung'",
+    outFields:"NAMOBJ,WADMKC,WADMKK,WADMPR,LUASWH",
+    returnGeometry:"true",
+    outSR:"4326",
+    f:"geojson"
+  });
+  fetch(endpoint + "?" + params.toString())
+    .then(response => { if(!response.ok) throw new Error("Data peta tidak tersedia"); return response.json(); })
+    .then(data => {
+      if(!data.features || !data.features.length) throw new Error("Batas wilayah tidak ditemukan");
+      const layer = L.geoJSON(data, {
+        style: feature => {
+          const isKoba = String(feature.properties.WADMKC || "").trim().toLowerCase() === "koba";
+          return {
+            color:isKoba ? "#8e2020" : "#9a783e",
+            weight:isKoba ? 2.8 : 1.3,
+            opacity:1,
+            fillColor:isKoba ? "#c83b3b" : "#c9a65e",
+            fillOpacity:isKoba ? .78 : .25
+          };
+        },
+        onEachFeature:(feature, polygon) => {
+          const name = feature.properties.WADMKC || feature.properties.NAMOBJ || "Wilayah";
+          const isKoba = String(name).trim().toLowerCase() === "koba";
+          polygon.bindPopup("<strong>Kecamatan " + name + "</strong><br>Kabupaten Bangka Tengah" + (isKoba ? "<br><b>Wilayah penanda SERUMPUN MANAGEMENT</b>" : ""));
+          if(isKoba) polygon.bindTooltip("KECAMATAN KOBA", {sticky:true, direction:"center"});
+        }
+      }).addTo(map);
+      map.fitBounds(layer.getBounds(), {padding:[22,22]});
+    })
+    .catch(() => { document.getElementById("map-error").style.display = "block"; });
+})();
+</script>
+</body></html>
